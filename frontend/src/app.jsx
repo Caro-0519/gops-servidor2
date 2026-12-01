@@ -32,13 +32,13 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   --fac-rgb:26,23,27;
   --ink:#1A171B;
   --ink-2:var(--fac);
-  --ink-soft:#6A6785;
+  --ink-soft:#5F6673;
   --brand:var(--fac);
   --brand-soft:#F1EFF2;
-  --paper:#F5F5FA;
+  --paper:#F3F4F6;
   --paper-raised:#FFFFFF;
-  --line:#E9E8F2;
-  --line-strong:#D9D7E8;
+  --line:#E4E6EA;
+  --line-strong:#D2D6DC;
   --moss:#14946A;
   --moss-soft:#E3F6EE;
   --gold:#A8782A;
@@ -47,12 +47,12 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   --brick-soft:#FDE9EC;
   --amber:#D9791A;
   --amber-soft:#FEEEDB;
-  --shadow-sm:0 1px 2px rgba(27,23,64,0.05);
-  --shadow-md:0 6px 20px rgba(27,23,64,0.08);
-  --shadow-lg:0 18px 48px rgba(27,23,64,0.16);
+  --shadow-sm:0 1px 2px rgba(16,18,24,0.06);
+  --shadow-md:0 4px 14px rgba(16,18,24,0.08);
+  --shadow-lg:0 18px 48px rgba(16,18,24,0.18);
 }
 html{ -webkit-font-smoothing:antialiased; }
-.font-display{font-family:'Bricolage Grotesque','Figtree',sans-serif; letter-spacing:-0.02em;}
+.font-display{font-family:'Figtree',system-ui,sans-serif; letter-spacing:-0.015em;}
 .font-body{font-family:'Figtree',system-ui,sans-serif;}
 .font-mono{font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums;}
 body,button,input,select,textarea{font-family:'Figtree',system-ui,sans-serif;}
@@ -63,7 +63,7 @@ details[open] > summary{border-color:var(--usb-orange) !important;}
 
 /* Tablas: encabezados sobrios, filas con respuesta al pasar el cursor */
 table{border-collapse:separate; border-spacing:0;}
-th{text-transform:none !important; letter-spacing:0 !important; font-size:12px !important; font-weight:600 !important; color:var(--ink-soft) !important; background:#FAFAFD; text-align:left;}
+th{text-transform:none !important; letter-spacing:0 !important; font-size:12px !important; font-weight:600 !important; color:var(--ink-soft) !important; background:#F8F9FB; text-align:left; border-bottom:1px solid var(--line-strong);}
 td{border-bottom:1px solid var(--line);}
 tbody tr{transition:background .12s ease;}
 tbody tr:last-child > td{border-bottom:none;}
@@ -89,9 +89,9 @@ input[type=checkbox]{accent-color:var(--brand); width:15px; height:15px;}
 
 /* Indicadores: una sola tira con divisores en lugar de ocho tarjetas sueltas */
 .ops-kpi-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-.ops-kpi{ position:relative; overflow:hidden; color:#fff; border-radius:20px; padding:18px 20px 16px; min-width:0; box-shadow:0 10px 24px rgba(27,23,64,0.14); transition:transform .18s ease, box-shadow .18s ease; }
-.ops-kpi:hover{ transform:translateY(-3px); box-shadow:0 16px 32px rgba(27,23,64,0.2); }
-.ops-nav-item:hover{ background:rgba(255,255,255,0.12) !important; color:#fff !important; }
+.ops-kpi{ position:relative; overflow:hidden; background:var(--paper-raised); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:16px 18px 18px; min-width:0; box-shadow:var(--shadow-sm); transition:box-shadow .18s ease; }
+.ops-kpi:hover{ box-shadow:var(--shadow-md); }
+.ops-nav-item:hover{ background:rgba(255,255,255,0.08) !important; color:#fff !important; }
 @media (max-width: 700px){ .ops-arte{ display:none; } }
 
 @media (max-width: 900px){
@@ -974,17 +974,14 @@ function Arte({ tipo, height = 150 }) {
   return <svg viewBox="0 0 260 150" height={height} style={{ display: "block" }} aria-hidden="true">{g}</svg>;
 }
 
-function Banner({ titulo, subtitulo, arte, desde = "var(--fac)", hasta = "var(--fac-2)", children, grande = false }) {
+function Banner({ titulo, subtitulo, children, grande = false }) {
   return (
-    <div className="ops-fade-in" style={{ position: "relative", overflow: "hidden", borderRadius: 26, padding: grande ? "32px 36px" : "24px 30px", color: "#fff", background: `linear-gradient(120deg, ${desde} 0%, ${hasta} 100%)`, boxShadow: "0 14px 34px rgba(27,23,64,0.18)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, minHeight: grande ? 190 : 128 }}>
-      <div style={{ position: "absolute", width: 300, height: 300, borderRadius: 999, background: "rgba(255,255,255,0.10)", top: -120, right: 120 }} />
-      <div style={{ position: "absolute", width: 180, height: 180, borderRadius: 999, background: "rgba(255,255,255,0.08)", bottom: -90, left: "38%" }} />
-      <div style={{ position: "relative", minWidth: 0, flex: 1 }}>
-        <div className="font-display" style={{ fontSize: grande ? 38 : 30, fontWeight: 700, lineHeight: 1.05 }}>{titulo}</div>
-        {subtitulo && <div style={{ fontSize: grande ? 16 : 14.5, opacity: 0.92, marginTop: 8, maxWidth: 560, lineHeight: 1.4 }}>{subtitulo}</div>}
-        {children}
+    <div className="ops-fade-in" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, flexWrap: "wrap", paddingBottom: 18, borderBottom: "1px solid var(--line-strong)" }}>
+      <div style={{ minWidth: 0, borderLeft: "4px solid var(--usb-orange)", paddingLeft: 14 }}>
+        <div className="font-display" style={{ fontSize: grande ? 26 : 22, fontWeight: 700, lineHeight: 1.15, color: "var(--ink)" }}>{titulo}</div>
+        {subtitulo && <div style={{ fontSize: 13.5, color: "var(--ink-soft)", marginTop: 4, lineHeight: 1.45, maxWidth: 700 }}>{subtitulo}</div>}
       </div>
-      <div className="ops-arte" style={{ position: "relative", flexShrink: 0 }}><Arte tipo={arte} height={grande ? 170 : 130} /></div>
+      {children && <div style={{ flexShrink: 0 }}>{children}</div>}
     </div>
   );
 }
@@ -1013,19 +1010,19 @@ function UrgTone(level) {
 }
 
 const KPI_COLORES = {
-  violet: ["var(--fac)", "var(--fac-2)"], amber: ["#EB8600", "#F5A63A"], coral: ["#B85C00", "#D9791A"], fuchsia: ["#2B272D", "#5A555D"],
-  blue: ["#6B6C6F", "#9A9B9E"], teal: ["#4A454C", "#76727A"], indigo: ["var(--fac-dark)", "var(--fac)"], green: ["#8A8B8E", "#B5B6B8"],
+  violet: "#C3C8D0", fuchsia: "#C3C8D0", blue: "#C3C8D0", teal: "#C3C8D0", indigo: "#C3C8D0", ink: "#1A171B",
+  amber: "#EB8600", coral: "#C2410C", green: "#14946A", moss: "#14946A", gold: "#A8782A",
 };
 function KPI({ icon: Icon, label, value, tone }) {
-  const [a, b] = KPI_COLORES[tone] || KPI_COLORES.violet;
+  const c = KPI_COLORES[tone] || KPI_COLORES.violet;
+  const fuerte = c !== "#C3C8D0";
   return (
-    <div className="font-body ops-kpi" style={{ background: `linear-gradient(135deg, ${a} 0%, ${b} 100%)` }}>
-      <Icon size={84} strokeWidth={1.4} style={{ position: "absolute", right: -10, bottom: -14, opacity: 0.18 }} />
-      <div style={{ position: "relative", fontSize: 13, fontWeight: 600, opacity: 0.95, display: "flex", alignItems: "center", gap: 7 }}>
-        <span style={{ width: 28, height: 28, borderRadius: 9, background: "rgba(255,255,255,0.22)", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Icon size={15} /></span>
-        <span style={{ minWidth: 0 }}>{label}</span>
+    <div className="font-body ops-kpi" style={{ borderTop: `3px solid ${c}` }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+        <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--ink-soft)", minWidth: 0 }}>{label}</span>
+        <span style={{ width: 28, height: 28, borderRadius: 8, background: "var(--paper)", color: fuerte ? c : "var(--ink-soft)", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Icon size={15} /></span>
       </div>
-      <span className="font-display" style={{ position: "relative", fontSize: 44, fontWeight: 700, lineHeight: 1, display: "block", marginTop: 16 }}>{value}</span>
+      <span className="font-display" style={{ fontSize: 30, fontWeight: 700, lineHeight: 1, display: "block", marginTop: 14, color: "var(--ink)" }}>{value}</span>
     </div>
   );
 }
@@ -1059,7 +1056,7 @@ function MultiSelect({ label, options, selected, onChange }) {
 const selStyle = { padding: "9px 12px", borderRadius: 10, border: "1px solid var(--line-strong)", background: "var(--paper-raised)", fontSize: 13 };
 const tdStyle = { padding: "12px 14px", verticalAlign: "top" };
 const inputStyle = { boxSizing: "border-box", padding: "9px 11px", borderRadius: 10, border: "1px solid var(--line-strong)", background: "var(--paper-raised)", fontSize: 13, fontFamily: "inherit", width: "100%" };
-const cardStyle = { background: "var(--paper-raised)", border: "1px solid var(--line)", boxShadow: "var(--shadow-sm)", borderRadius: 18, padding: 20 };
+const cardStyle = { background: "var(--paper-raised)", border: "1px solid var(--line)", boxShadow: "var(--shadow-sm)", borderRadius: 12, padding: 20 };
 const sectionTitle = { fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 12 };
 
 /* ------------------------------------------------------------------ */
@@ -1454,7 +1451,7 @@ export default function App() {
   ];
 
   return (
-    <div className="font-body" style={{ minHeight: "100vh", background: "radial-gradient(900px 420px at 85% -80px, rgba(235,134,0,0.10), transparent 70%), radial-gradient(700px 400px at 20% 0, rgba(var(--fac-rgb),0.06), transparent 70%), var(--paper)", color: "var(--ink)", display: "flex" }}>
+    <div className="font-body" style={{ minHeight: "100vh", background: "var(--paper)", color: "var(--ink)", display: "flex" }}>
       <style>{FONTS}{TOKENS}</style>
 
       {/* BACKDROP (mobile) */}
@@ -1462,14 +1459,14 @@ export default function App() {
 
       {/* SIDEBAR */}
       {!gestionPantallaCompleta && (
-        <aside className={`ops-sidebar${mobileOpen ? " mobile-open" : ""}`} style={{ width: sidebarCollapsed ? 76 : 220, flexShrink: 0, background: "linear-gradient(175deg, var(--fac-dark) 0%, var(--fac) 60%, var(--fac-2) 100%)", color: "#fff", padding: sidebarCollapsed ? "22px 12px" : "22px 16px", display: "flex", flexDirection: "column", gap: 24, overflow: "hidden" }}>
+        <aside className={`ops-sidebar${mobileOpen ? " mobile-open" : ""}`} style={{ width: sidebarCollapsed ? 76 : 220, flexShrink: 0, background: "var(--usb-black)", borderRight: "1px solid rgba(255,255,255,0.06)", color: "#fff", padding: sidebarCollapsed ? "22px 12px" : "22px 14px", display: "flex", flexDirection: "column", gap: 24, overflow: "hidden" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
             {!sidebarCollapsed && (
               <div style={{ minWidth: 0, display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 38, height: 38, borderRadius: 12, background: "var(--usb-orange)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 6px 14px rgba(0,0,0,0.25)" }}><GraduationCap size={21} style={{ color: "#1A171B" }} /></div>
+                <div style={{ width: 36, height: 36, borderRadius: 9, background: "var(--usb-orange)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><GraduationCap size={21} style={{ color: "#1A171B" }} /></div>
                 <div style={{ minWidth: 0 }}>
-                  <div className="font-display" style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.1, whiteSpace: "nowrap", letterSpacing: 1 }}>GOPS</div>
-                  <div style={{ fontSize: 11, opacity: 0.8, marginTop: 2, lineHeight: 1.2 }}>Gestión de OPS y Bonificaciones de Posgrados</div>
+                  <div className="font-display" style={{ fontSize: 17, fontWeight: 700, lineHeight: 1.1, whiteSpace: "nowrap", letterSpacing: 1.5 }}>GOPS</div>
+                  <div style={{ fontSize: 10.5, opacity: 0.6, marginTop: 3, lineHeight: 1.25 }}>Gestión de OPS y Bonificaciones de Posgrados</div>
                 </div>
               </div>
             )}
@@ -1486,10 +1483,10 @@ export default function App() {
             {NAV.map((item) => (
               <button key={item.id} className="ops-nav-item" onClick={() => { setView(item.id); setMobileOpen(false); }} title={sidebarCollapsed ? item.label : undefined}
                 style={{
-                  display: "flex", alignItems: "center", gap: 10, padding: sidebarCollapsed ? "10px 0" : "9px 10px", borderRadius: 9, border: "none", cursor: "pointer",
+                  display: "flex", alignItems: "center", gap: 10, padding: sidebarCollapsed ? "10px 0" : "9px 12px", borderRadius: 8, border: "none", cursor: "pointer",
                   justifyContent: sidebarCollapsed ? "center" : "flex-start",
-                  background: view === item.id ? "var(--usb-orange)" : "transparent",
-                  color: view === item.id ? "#1A171B" : "rgba(255,255,255,0.82)", fontSize: 14, fontWeight: view === item.id ? 700 : 500, textAlign: "left", whiteSpace: "nowrap",
+                  background: view === item.id ? "rgba(255,255,255,0.09)" : "transparent", boxShadow: view === item.id ? "inset 3px 0 0 var(--usb-orange)" : "none",
+                  color: view === item.id ? "#fff" : "rgba(255,255,255,0.66)", fontSize: 13.5, fontWeight: view === item.id ? 600 : 500, textAlign: "left", whiteSpace: "nowrap",
                 }}>
                 <item.icon size={16} style={{ flexShrink: 0 }} />{!sidebarCollapsed && item.label}
                 {!sidebarCollapsed && item.badge > 0 && <span style={{ marginLeft: "auto", background: "#EF4444", color: "#fff", borderRadius: 999, fontSize: 11, fontWeight: 700, padding: "1px 7px" }}>{item.badge}</span>}
@@ -1680,8 +1677,8 @@ function DashboardView({ kpis, tareasHoy, records, onOpen, usuario }) {
         subtitulo={kpis.finalizadosPendientes > 0
           ? `Tienes ${kpis.finalizadosPendientes} cursos finalizados por gestionar y ${kpis.proximos} por terminar esta semana.`
           : "No tienes cursos finalizados pendientes. Todo al día."}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginTop: 16, fontSize: 13, background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 999, padding: "6px 13px" }}>
-          <CalendarDays size={14} /> {HOY.toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12.5, color: "var(--ink-soft)", background: "var(--paper-raised)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "7px 12px", }}>
+          <CalendarDays size={14} /> {(() => { const t = HOY.toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); return t.charAt(0).toUpperCase() + t.slice(1); })()}
         </div>
       </Banner>
 
@@ -1698,7 +1695,7 @@ function DashboardView({ kpis, tareasHoy, records, onOpen, usuario }) {
 
       {/* ANÁLISIS */}
       <div className="ops-fade-in">
-        <div className="font-display" style={{ fontSize: 22, fontWeight: 700, marginBottom: 12 }}>Análisis</div>
+        <div className="font-display" style={{ fontSize: 17, fontWeight: 700, marginBottom: 12 }}>Análisis</div>
         <div className="ops-charts-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr 1fr", gap: 14 }}>
           <div className="ops-card" style={cardStyle}>
             <div style={sectionTitle}>Estado de las OPS</div>
@@ -1773,14 +1770,14 @@ function DashboardView({ kpis, tareasHoy, records, onOpen, usuario }) {
       <div className="ops-fade-in">
         <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 12 }}>
           <BellRing size={16} style={{ color: "var(--brand)" }} />
-          <span className="font-display" style={{ fontSize: 22, fontWeight: 700 }}>Requieren atención</span>
+          <span className="font-display" style={{ fontSize: 17, fontWeight: 700 }}>Requieren atención</span>
         </div>
         {tareasHoy.length === 0 ? (
           <div style={{ ...cardStyle, fontSize: 13.5, color: "var(--ink-soft)", textAlign: "center", padding: "28px 0" }}>No hay tareas urgentes. Todo al día.</div>
         ) : (
           <div className="ops-charts-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 14 }}>
             {atencion.map((cat) => (
-              <div key={cat.key} className="ops-card" style={{ ...cardStyle, borderTop: `4px solid var(--${cat.tone})`, background: `linear-gradient(180deg, var(--${cat.tone}-soft) 0%, #fff 55%)` }}>
+              <div key={cat.key} className="ops-card" style={{ ...cardStyle, borderTop: `3px solid var(--${cat.tone})`, background: "var(--paper-raised)" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
                   <span style={{ fontSize: 13.5, fontWeight: 600, display: "flex", alignItems: "center", gap: 7 }}><span style={{ width: 8, height: 8, borderRadius: 999, background: `var(--${cat.tone})`, flexShrink: 0 }} />{cat.label}</span>
                   <span className="font-display" style={{ fontSize: 18, fontWeight: 700, color: `var(--${cat.tone})` }}>{cat.items.length}</span>
